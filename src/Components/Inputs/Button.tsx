@@ -2,14 +2,15 @@ import React from 'react'
 
 type buttonProp = {
   btnText : string,
+  className?: string,
   style?: React.CSSProperties,
   onClick?: () => void,
   type?: "button" | "submit" | "reset"
 }
 
-export const Button: React.FC<buttonProp>= ({btnText, style, onClick, type = "button"}) => {
+export const Button: React.FC<buttonProp>= ({btnText, className, style, onClick, type = "button"}) => {
   return (
-    <button type={type} style={style} onClick={onClick}>{btnText}</button>
+    <button type={type} className={className} style={style} onClick={onClick}>{btnText}</button>
   )
 }
 

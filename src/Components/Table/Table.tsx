@@ -18,80 +18,65 @@ type TableProps = {
   onEditClick: (item: LinkItem) => void;
 };
 
+const toHref = (url: string) => /^https?:\/\//i.test(url) ? url : `https://${url}`; // "google.com" becomes "https://google.com"  
 // Receive the links and functions from the parent 
 export const Table: React.FC<TableProps> = ({ items, deleteItem, onEditClick }) => {
+  const handleDelete = (item: LinkItem) => {
+    if (item.id !== undefined && window.confirm(`Delete "${item.Title}"?`)) {
+      deleteItem(item.id);
+    }
+  };
+  
   return (
     <>
       <table className={styles.mainTable}>
-        <thead className={'tableHeader'}>
+        <thead>
          <tr>
-           <th className={styles.row}>Title</th>
-           <th className={styles.row}>Link (URL)</th>
-           <th className={styles.row}>Description</th>
-           <th className={styles.row}>Optional Tags</th>
-           <th className={styles.row}>Delete/Edit</th>
-         </tr>
-         </thead>
-           {/* the saved links */}
-            <tbody className={'tableBody'}>
+            <th>Title</th>
+            <th>Link (URL)</th>
+            <th>Description</th>
+            <th>Tags</th>
+            <th>Actions</th>
+           </tr>
+          </thead>
+
+          {/* the saved links */}
+          <tbody>
           {/* Create one row for each link */}
           {items.map((item) => (
             <tr key={item.id}>
               {/* shows clickable website address/URL */}
-              <td className={styles.customtd}>{item.Title}</td>
-              <td className={styles.customtd}>
+              <td data-label="Title">{item.Title}</td>
+              <td data-label="Link">
                 <a href={item.URL} >
                   {item.URL}
                 </a>
               </td>
+
               {/* Shows the description */}
-              <td className={styles.customtd}>{item.Description}</td>
+              <td data-label="Description">{item.Description}</td>
+
               {/* Shows the tags */}
-              <td className={styles.customtd}>{item.OptionalTag}</td>
-              {/* Shows the actuib button */}
-              <td className={styles.customtd}>
+              <td data-label="Tags">
+                <div className={styles.tags}>
+                  {item.OptionalTag.split(',').map((tag) => tag.trim()).filter(Boolean).map((tag, index) => (
+                    <span key={index} className={styles.tag}>{tag}</span>
+                  ))}
+                </div>
+              </td>
 
-              {/* Show the action buttons */}
-              <div className={'editAndDelete'}>
-
-                {/* Sends link to the edit function */}
-                <Button btnText="Edit" style={{ background: 'rgba(255, 255, 255, 0.1)', 
-                                                 color: '#0b2136', 
-                                                 width: '30px', 
-                                                 height: '30px',
-                                                 border: '1px solid #E1DACB',
-                                                 borderRadius: '6px',
-                                                 cursor: 'pointer', 
-                                                 fontSize: '14px'}}
-                                                 onClick={() => onEditClick(item)} />    
-                 {/* Ask before deleting this link */}
-                <Button btnText='Delete' style={{ backgroundColor: '#FFFFFF', 
-                                                   color: '#9b1405',
-                                                   width: '50px',
-                                                   height: '30px',
-                                                   border: '1px solid #E1DACB',
-                                                   cursor: 'pointer',
-                                                   borderRadius: '6px',
-                                                   fontSize: '14px'}}
-                                                 onClick={() => {
-                                                  // stop if  this link has no ID
-                                                  if (item.id === undefined) { 
-                                                    return
-                                                  }
-                                                  // Ask the user for permission 
-                                                  const confirmed = window.confirm('Are you sure?');
-                                                  // Delete only when they click Yes
-                                                  if (confirmed) {
-                                                    deleteItem(item.id);
-                                                   }
-                                              }} />
-                      </div>
-                   </td>
-               </tr>
+              {/* Shows the action button */}
+               <td data-label="Actions">
+                <div className={styles.actions}>
+                  <Button btnText="Edit" className={styles.editBtn} onClick={() => onEditClick(item)} />
+                  <Button btnText="Delete" className={styles.deleteBtn} onClick={() => handleDelete(item)} />
+                </div>
+               </td>
+              </tr>
              ))}
-          </tbody>
-      </table>
-    </>
+           </tbody>
+       </table>
+     </>
   )
 }
 
