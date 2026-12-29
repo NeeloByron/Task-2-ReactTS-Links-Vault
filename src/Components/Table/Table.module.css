@@ -31,17 +31,42 @@
 }
 
 .editBtn, .deleteBtn {
-  padding: 6px 12px;
-  border: 1px solid var(--line-strong);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: none;
   border-radius: 6px;
-  background: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
   cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.1s;
 }
 
-.editBtn { color: var(--navy); }
-.deleteBtn { color: #9b1405; }
-.editBtn:hover { background: var(--navy); color: #fff; }
-.deleteBtn:hover { background: #9b1405; color: #fff; }
+/* main action: solid navy with a "ledge" underneath, like your title */
+.editBtn {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--navy-Dark);
+}
+.editBtn::before { content: "✎"; }
+.editBtn:hover { background: #46587a; }
+.editBtn:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* risky action: soft red, solid on hover */
+.deleteBtn {
+  background: #fdecea;
+  color: #9b1405;
+}
+.deleteBtn::before { content: "✕"; }
+.deleteBtn:hover {
+  background: #9b1405;
+  color: #fff;
+}
 
 /* Phones: each row becomes a card */
 @media (max-width: 767px) {

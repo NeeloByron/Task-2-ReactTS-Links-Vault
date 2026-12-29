@@ -48,7 +48,7 @@ export const Table: React.FC<TableProps> = ({ items, deleteItem, onEditClick }) 
               {/* shows clickable website address/URL */}
               <td data-label="Title">{item.Title}</td>
               <td data-label="Link">
-                <a href={item.URL} >
+                <a href={toHref(item.URL)} target="_blank" rel="noreferrer" >
                   {item.URL}
                 </a>
               </td>
