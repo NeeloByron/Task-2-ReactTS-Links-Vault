@@ -214,3 +214,21 @@ button, input { font: inherit; }
   font-weight: 600;
   white-space: nowrap;
 }
+
+.formError { color: #9b1405; }
+
+.cancelBtn,
+.saveBtn {
+  padding: 9px 18px;
+  border: 1.5px solid var(--navy);
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.cancelBtn { background: #fff; color: var(--navy); }
+.cancelBtn:hover { background: #eef1f6; }
+.saveBtn { background: var(--navy); color: #fff; }
+.saveBtn:hover { background: #46587a; }

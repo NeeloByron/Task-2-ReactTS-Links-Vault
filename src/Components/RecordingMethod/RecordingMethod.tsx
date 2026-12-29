@@ -21,6 +21,17 @@ interface RecordingMethodProps {
   onClose: () => void;
 }
  
+ // adds https:// if missing, returns null if it isn't a web address
+  const cleanUrl = (value: string) => {
+   const withProtocol = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+    try {
+      const { hostname } = new window.URL(withProtocol);  // window.URL, because you already have a state variable called URL
+      return hostname.includes('.') || hostname === 'localhost' ? withProtocol : null;
+  } catch {
+    return null;
+  }
+};
+
 // Recieve the props from the parent
 function RecordingMethod ({ addItem, editItem, open, editingItem, onClose }: RecordingMethodProps) {
   // remember what the user types into each input
@@ -72,22 +83,23 @@ function RecordingMethod ({ addItem, editItem, open, editingItem, onClose }: Rec
       return;
     }
 
-    // clear the error when the required details are filled in
+    const validUrl = cleanUrl(itemData.URL);
+     if (!validUrl) {
+      setError("Please enter a valid URL, like google.com");
+      return;
+    }
+
     setError("");
+    const finalData = { ...itemData, URL: validUrl };
 
     if (editingItem) {
-      // An existing link needs an ID to be updated
-      if (editingItem.id === undefined) return;
-
-      // Update the selected link
-      editItem(editingItem.id, itemData);
-    } else {
-      // Save a new link
-      addItem(itemData);
-    }
-    // Close the form after adding or updating
+    if (editingItem.id === undefined) return;
+    editItem(editingItem.id, finalData);
+   } else {
+     addItem(finalData);
+   }
     onClose();
-  };
+    };
 
   return (
    <>
@@ -129,12 +141,12 @@ function RecordingMethod ({ addItem, editItem, open, editingItem, onClose }: Rec
            </div>
             
             {/* Show the message only when an error exists */}
-             {error && ( <p role="alert" style={{ color: "#9b1405" }}> {error} </p> )}
+             {error && ( <p role="alert" className="formError"> {error} </p> )}
 
             <div className={'btnGroup'}>
               {/* Close without submitting */}
-              <button type="button" style={{ background: 'none', border: '1.5px solid #CBC2AC', color: '#6C7A89', padding: '9px 16px', borderRadius: '7px', fontWeight: 600, fontSize: '13.5px', cursor: 'pointer' }} onClick={onClose}>Cancel</button>
-              <Button type="submit" btnText={editingItem ? "Save changes" : "Save link"} style={{ background: '#34425A', color: '#fff', border: 'none', borderRadius: '7px', padding: '9px 18px', fontWeight: 600, fontSize: '13.5px', cursor: 'pointer' }} />
+              <Button btnText="Cancel" className="cancelBtn" onClick={onClose} />
+              <Button type="submit" className="saveBtn" btnText={editingItem ? "Save changes" : "Save link"} />
             </div>
           </div>
 
