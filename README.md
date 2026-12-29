@@ -3,6 +3,10 @@
 <p>My application is called URL Archive. The task is about testing ability to build a complete, functional web application using React with TypeScript, handling data persistence and responsive design, while maintaining good code quality and UX principles.</p>
 
 <p align="center">
+  <a href="https://task-2-react-ts-links-vault.vercel.app/"><strong>View the live site</strong></a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
@@ -36,6 +40,12 @@
 | **Update** | Seamlessly update link fields dynamically |
 | **Delete** | Instantly remove outdated links |
 
+### Feedback and Validation
+
+- Notifications when a link is saved, updated or deleted
+- URL checking, with `https://` added when missing
+- A confirmation before deleting
+
 ### Multi-Field Global Search Engine
 
 Filters content based on:
@@ -57,7 +67,7 @@ Supports all standard breakpoints:
 - App.tsx - LinkVaultApp
 - LinkVaultApp.tsx - manages the saved links, searching, editing, deleting and storage.
 - RecordingMethods.tsx - Displays the popup form for adding or editing links
-- Table.tsx - Displays the links in table rows
+- Table.tsx - Displays the links in a table, shown as cards on phones
 - Button.tsx - A reusable button whose text, appearance and action can change through props.
 - Index.css - styles the overall application
 - Table.module.css - Provides styles scoped to table component.
