@@ -40,17 +40,20 @@ export const LinkVaultApp = () => {
      {/* Add the data */}
     const addItem = (item: LinkItem) => {
       setItems([...items, { id: Date.now(), ...item }]);
+      setMessage("Link saved");
     };
 
     {/* Delete */}
     const deleteItem = (id: number) => {
       const updateItems = items.filter((items)=> items.id !== id);
       setItems(updateItems);
+      setMessage("Link deleted");
     };
      {/* Editing */}
     const editItem = (id: number, updateFields: Partial<LinkItem>) => {
       const updateItems = items.map((item) => item.id === id ? {...item, ...updateFields } : item);
       setItems(updateItems);
+      setMessage("Link updated");
     };
 
     const handleStartEdit = (item: LinkItem) => {
@@ -79,6 +82,15 @@ export const LinkVaultApp = () => {
     const clearSearch = () => {
       setSearchTerm("");
     };
+
+    const [message, setMessage] = useState("");
+
+    // hide the message after 3 seconds
+    useEffect(() => {
+     if (!message) return;
+     const timer = setTimeout(() => setMessage(""), 3000);
+     return () => clearTimeout(timer);
+    }, [message]);
 
   return (
          <>
@@ -121,6 +133,7 @@ export const LinkVaultApp = () => {
                 onClose={() => {
                   setIsModalOpen(false);
                   setEditingItem(null);}} /> 
+             {message && <div className="toast" role="status">{message}</div>}
           </div>
        </>
   ); 
